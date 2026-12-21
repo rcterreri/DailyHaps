@@ -37,7 +37,7 @@ Tap a number (like `48 / 128 oz`) to type an exact amount. The **−** button un
 
 ## Install on your phone
 
-The app is a PWA (a website that installs like an app and works offline). Once GitHub Pages is on (see below), open the site on your phone:
+The app is a PWA (a website that installs like an app and works offline). Once hosting is set up (see below), open your Vercel link (e.g. `https://dailyhaps.vercel.app`) on your phone:
 
 - **iPhone**: open in **Safari**, tap Share, then **Add to Home Screen**.
 - **Android**: open in Chrome, open the menu, then **Install app**.
@@ -48,11 +48,16 @@ It opens full-screen with its own icon. Every `git push` to `main` redeploys it,
 
 ## Turn on hosting (one time)
 
-1. Push this repo to GitHub.
-2. Repo **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. The workflow in `.github/workflows/deploy.yml` runs the tests, builds, and publishes. The site appears at `https://<your-username>.github.io/<repo-name>/`.
+The repo is private, so it's hosted on [Vercel](https://vercel.com) (free for private repos) instead of GitHub Pages.
 
-GitHub Pages is free for public repos.
+1. Sign up at **vercel.com** with **Continue with GitHub**.
+2. **Add New → Project**, then import **DailyHaps**. If it isn't listed, click "Adjust GitHub App Permissions" and give Vercel access to the repo.
+3. Vercel detects **Vite** on its own (build `npm run build`, output `dist`). Click **Deploy**.
+4. About a minute later you get a link like `https://dailyhaps.vercel.app`. That's the app.
+
+From then on, every push to `main` redeploys automatically. The GitHub Actions workflow (`.github/workflows/ci.yml`) runs the tests and a build on every push, so a broken change shows up as a red ❌ on GitHub.
+
+> Vercel preview/production links are public by default. Anyone with the link can open the app, but they'd only see an empty app: your data stays on your phone.
 
 ## Run it locally
 

@@ -6,4 +6,4 @@ First version.
 - Today screen with a day progress ring and a perfect-day streak.
 - Calendar: month view split into weeks → week grid → day, with swipe navigation.
 - Books: current book with progress, Open Library search, manual add, finished shelf. Logging reading pages advances the current book.
-- Installable PWA, works offline, data stored on-device. Auto-deploys to GitHub Pages.
+- Installable PWA, works offline, data stored on-device. Hosted on Vercel (auto-deploys on push); GitHub Actions runs tests + build.

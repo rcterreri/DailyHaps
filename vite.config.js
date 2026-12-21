@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
-// base './' keeps asset paths relative so the build works on GitHub Pages
+// base './' keeps asset paths relative so the build works on Vercel, GitHub Pages
 // (/<repo-name>/), a custom domain, or local preview without changes.
 export default defineConfig({
   base: './',
