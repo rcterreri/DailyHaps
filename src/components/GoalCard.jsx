@@ -4,6 +4,7 @@ import Ring from './Ring.jsx';
 import { goalProgress } from '../lib/score.js';
 import { useApp } from '../store/AppState.jsx';
 import { haptic } from '../lib/haptics.js';
+import { compactRef, readingsFor } from '../lib/biblePlan.js';
 
 export default function GoalCard({ goal, dayKey, day, onOpenBooks }) {
   const { toggleGoal, setNote, addToGoal, setGoalValue, books } = useApp();
@@ -16,16 +17,18 @@ export default function GoalCard({ goal, dayKey, day, onOpenBooks }) {
   const style = { '--goal': goal.color };
 
   if (goal.type === 'check') {
+    const plan = goal.biblePlan ? readingsFor(dayKey, goal.biblePlan) : null;
     return (
       <div className={`goal-card ${done ? 'done' : ''}`} style={style}>
         <button className="goal-main" onClick={() => { haptic(); toggleGoal(dayKey, goal.id); }}>
           <span className="goal-icon"><Icon name={goal.icon} size={22} color={goal.color} /></span>
           <span className="goal-text">
             <span className="goal-label">{goal.label}</span>
-            <span className="goal-detail">{note || goal.detail}</span>
+            <span className="goal-detail">{note || (plan ? `${goal.detail} · Day ${plan.day} of ${plan.total}` : goal.detail)}</span>
           </span>
           <span className={`checkbox ${done ? 'on' : ''}`}>{done && <Icon name="check" size={18} stroke={3} />}</span>
         </button>
+        {plan && <BibleReadings plan={plan} />}
         {goal.notePlaceholder && (
           noteOpen ? (
             <input className="goal-note" autoFocus value={note} placeholder={goal.notePlaceholder}
@@ -82,6 +85,24 @@ export default function GoalCard({ goal, dayKey, day, onOpenBooks }) {
           <button className="book-link" onClick={onOpenBooks}><span className="muted">+ Add the book you're reading</span></button>
         )
       )}
+    </div>
+  );
+}
+
+// Today's three passages from the Bible-in-a-Year plan, with a link that opens
+// all of them together on BibleGateway.
+function BibleReadings({ plan }) {
+  return (
+    <div className="readings">
+      {plan.readings.map(r => (
+        <div key={r.label} className="reading">
+          <span className="reading-label">{r.label}</span>
+          <span className="reading-ref">{compactRef(r.ref)}</span>
+        </div>
+      ))}
+      <a className="reading-link" href={plan.url} target="_blank" rel="noopener noreferrer">
+        Read on BibleGateway <Icon name="external" size={14} />
+      </a>
     </div>
   );
 }

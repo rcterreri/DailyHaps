@@ -99,6 +99,12 @@ h2 { font-size: 17px; margin: 0; }
 .book-link { display: flex; justify-content: space-between; gap: 8px; width: 100%; margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); font-size: 13.5px; text-align: left; }
 .book-link span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+.readings { margin-top: 12px; padding: 12px; border-radius: 12px; background: var(--surface-2); display: flex; flex-direction: column; gap: 9px; }
+.reading { display: flex; flex-direction: column; gap: 1px; }
+.reading-label { font-size: 10.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.reading-ref { font-size: 15px; font-weight: 650; }
+.reading-link { display: inline-flex; align-items: center; gap: 5px; margin-top: 2px; color: var(--goal); font-size: 13.5px; font-weight: 600; text-decoration: none; }
+
 /* ── Calendar ── */
 .cal-head { margin-bottom: 14px; }
 .back { display: inline-flex; align-items: center; gap: 2px; color: var(--accent); font-weight: 600; font-size: 15px; margin: 0 0 6px -4px; min-height: 22px; }

@@ -4,6 +4,7 @@
 //
 //   type 'count' → logged as a number, done when value >= target
 //   type 'check' → done / not done, with an optional note
+//   biblePlan    → shows that day's Bible-in-a-Year readings on the card
 //   icon         → a key from src/components/Icon.jsx
 
 export const GOALS = [
@@ -16,8 +17,10 @@ export const GOALS = [
     type: 'count', target: 20, unit: 'pages', steps: [5, 10, 20], linkedToBook: true,
   },
   {
-    id: 'bible', label: 'Bible', detail: 'Read scripture', icon: 'scroll', color: '#B794F6',
-    type: 'check', notePlaceholder: 'Passage — e.g. John 3',
+    id: 'bible', label: 'Bible', detail: 'Bible in a Year', icon: 'scroll', color: '#B794F6',
+    type: 'check', notePlaceholder: 'Thoughts on today\'s reading',
+    // Biblica's 365-day plan (src/lib/biblePlanData.js). Day 1 = start.
+    biblePlan: { start: '2026-12-21', version: 'NIV' },
   },
   {
     id: 'prayer', label: 'Prayer', detail: 'Time with God', icon: 'flame', color: '#F5CF5B',
@@ -30,6 +33,14 @@ export const GOALS = [
   {
     id: 'diet', label: 'Diet', detail: 'Hit your food goal', icon: 'leaf', color: '#FF7B72',
     type: 'check', notePlaceholder: 'How did you eat today?',
+  },
+  {
+    id: 'creatine', label: 'Creatine', detail: 'Daily scoop', icon: 'zap', color: '#38D9C4',
+    type: 'check',
+  },
+  {
+    id: 'pills', label: 'Pills', detail: 'Vitamins & supplements', icon: 'pill', color: '#F783AC',
+    type: 'check', notePlaceholder: 'Which ones? (optional)',
   },
 ];
 

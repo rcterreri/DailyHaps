@@ -12,21 +12,26 @@ A personal, all-in-one daily habit tracker, built to live on my phone. One tap p
 ## What it does
 
 ### Daily goals
-Every day has six goals:
+Every day has eight goals:
 
 | Goal | How it's logged | Done when |
 |---|---|---|
 | 💧 Water | +8 / +16 / +32 oz buttons | 128 oz (1 gallon) |
 | 📖 Reading | +5 / +10 / +20 page buttons | 20 pages |
-| ✝️ Bible | tap to check, optional note (passage) | checked |
+| ✝️ Bible | shows the day's Bible-in-a-Year readings; tap to check, optional note | checked |
 | 🔥 Prayer | tap to check, optional note | checked |
 | 🏋️ Gym / Exercise | tap to check, optional note (workout) | checked |
 | 🥗 Diet | tap to check, optional note | checked |
+| ⚡ Creatine | tap to check | checked |
+| 💊 Pills | tap to check, optional note (which ones) | checked |
+
+### Bible in a Year
+The Bible goal follows Biblica's 365-day plan: an Old Testament passage, a New Testament passage, and a Psalm or Proverb each day. Day 1 is Dec 21, 2026, and the card shows "Day N of 365". Any day you open in the calendar shows that day's readings. **Read on BibleGateway** opens all three together (NIV). After day 365 the plan starts over. Change the start date or translation in `src/goals.js` (`biblePlan`). The plan itself is in `src/lib/biblePlanData.js`.
 
 Tap a number (like `48 / 128 oz`) to type an exact amount. The **−** button undoes the last small step.
 
 ### Three tabs
-- **Today**: today's goals, a progress ring (x/6), and a 🔥 streak of *perfect days* (all six goals hit). The streak doesn't break while today is still in progress.
+- **Today**: today's goals, a progress ring (x/8), and a 🔥 streak of *perfect days* (all eight goals hit). The streak doesn't break while today is still in progress.
 - **Calendar**: zooms like Google Calendar:
   - **Month**: split into week bands. Each day has a ring showing how much of it got done; gold means a perfect day. Each week shows its score. Swipe or use the arrows to change months.
   - **Week**: tap a week to see a goal × day grid (✓ = done, partial ring = partway) plus a per-goal tally for the week.

@@ -3,7 +3,7 @@ import { GOALS, GOAL_BY_ID } from '../goals.js';
 import { dateKey } from '../lib/dates.js';
 import { dayProgress, doneCount, goalProgress, isPerfect, perfectStreak } from '../lib/score.js';
 
-const perfect = { water: 128, reading: 20, bible: true, prayer: true, gym: true, diet: true };
+const perfect = { water: 128, reading: 20, bible: true, prayer: true, gym: true, diet: true, creatine: true, pills: true };
 
 describe('score', () => {
   it('gives partial credit for count goals', () => {
@@ -28,5 +28,5 @@ describe('score', () => {
     days[dateKey(t)] = perfect;
     expect(perfectStreak(days, t)).toBe(4);
   });
-  it('has six goals', () => expect(GOALS).toHaveLength(6));
+  it('has eight goals', () => expect(GOALS).toHaveLength(8));
 });
