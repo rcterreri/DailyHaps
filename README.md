@@ -37,7 +37,7 @@ Tap a number (like `48 / 128 oz`) to type an exact amount. The **−** button un
 
 ## Install on your phone
 
-The app is a PWA (a website that installs like an app and works offline). Once hosting is set up (see below), open your Vercel link (e.g. `https://dailyhaps.vercel.app`) on your phone:
+The app is a PWA (a website that installs like an app and works offline). Open **https://rcterreri.github.io/DailyHaps/** on your phone:
 
 - **iPhone**: open in **Safari**, tap Share, then **Add to Home Screen**.
 - **Android**: open in Chrome, open the menu, then **Install app**.
@@ -46,18 +46,15 @@ It opens full-screen with its own icon. Every `git push` to `main` redeploys it,
 
 **Your data lives on your phone** (in the browser's local storage for this site). It isn't sent anywhere. Note: deleting the home-screen app or clearing Safari website data erases it. Backup/export is on the roadmap.
 
-## Turn on hosting (one time)
+## Hosting
 
-The repo is private, so it's hosted on [Vercel](https://vercel.com) (free for private repos) instead of GitHub Pages.
+The app is hosted free on **GitHub Pages** at **https://rcterreri.github.io/DailyHaps/**.
 
-1. Sign up at **vercel.com** with **Continue with GitHub**.
-2. **Add New → Project**, then import **DailyHaps**. If it isn't listed, click "Adjust GitHub App Permissions" and give Vercel access to the repo.
-3. Vercel detects **Vite** on its own (build `npm run build`, output `dist`). Click **Deploy**.
-4. About a minute later you get a link like `https://dailyhaps.vercel.app`. That's the app.
+The workflow in `.github/workflows/deploy.yml` runs the tests, builds, and publishes on every push to `main` (takes about a minute). If the tests fail, nothing is deployed and the run shows a red ❌ in the Actions tab.
 
-From then on, every push to `main` redeploys automatically. The GitHub Actions workflow (`.github/workflows/ci.yml`) runs the tests and a build on every push, so a broken change shows up as a red ❌ on GitHub.
+One-time setup (already done if the link works): make the repo public, then **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
-> Vercel preview/production links are public by default. Anyone with the link can open the app, but they'd only see an empty app: your data stays on your phone.
+> The repo is public, but your habit data is not: it lives only on your phone and is never committed or uploaded.
 
 ## Run it locally
 
